@@ -1,0 +1,23 @@
+# Operatsion tizim fayllari
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Muharrir sozlamalari
+.vscode/
+.idea/
+
+# Vaqtinchalik fayllar
+*.tmp
+*.log
+
+# Netlify lokal sozlamalari
+.netlify
+
+# Test va vaqtinchalik papkalar
+scratch/
+dom_out.html
+test_runner.html
+
+
+

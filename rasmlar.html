@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcha Yangi Yuklangan Rasmlar - UzMarket</title>
+    <link rel="stylesheet" href="css/style.css?v=4.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+        .header h1 { margin: 0 0 10px 0; color: #1e293b; font-size: 24px; }
+        .header p { margin: 0; color: #64748b; font-size: 15px; }
+        .nav-links { margin-top: 15px; display: flex; gap: 10px; justify-content: center; }
+        .nav-links a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; background: #2563eb; color: white; }
+        .nav-links a.sec { background: #e2e8f0; color: #334155; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-4px); }
+        .card-img-wrap { width: 100%; height: 220px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .card-body { padding: 15px; }
+        .card-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #dcfce7; color: #15803d; margin-bottom: 8px; }
+        .card-id { font-size: 12px; color: #94a3b8; font-weight: 600; }
+        .card-title { font-size: 15px; font-weight: 600; color: #0f172a; margin: 4px 0 8px 0; min-height: 40px; }
+        .card-price { font-size: 16px; font-weight: 700; color: #2563eb; }
+        .path-label { font-size: 11px; color: #64748b; background: #f8fafc; padding: 4px 8px; border-radius: 4px; word-break: break-all; margin-top: 8px; border: 1px dashed #cbd5e1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Yuklangan Lokal Rasmlar Galereyasi (20 ta Mahsulot)</h1>
+            <p>Barcha siz yuklagan rasmlar va ularning saytdagi holati</p>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Bosh sahifaga o'tish</a>
+                <a href="catalog.html" class="sec"><i class="fas fa-th-large"></i> Katalogga o'tish</a>
+            </div>
+        </div>
+
+        <div class="grid" id="productsGrid"></div>
+    </div>
+
+    <script src="js/data.js?v=4.1"></script>
+    <script>
+        const grid = document.getElementById('productsGrid');
+        const localProducts = products.filter(p => p.image && p.image.startsWith('images/')).reverse();
+
+        grid.innerHTML = localProducts.map(p => `
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/300?text=Rasm+Topilmadi';">
+                </div>
+                <div class="card-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="card-badge">✅ Lokal Rasm</span>
+                        <span class="card-id">ID: #${p.id}</span>
+                    </div>
+                    <div class="card-title">${p.name}</div>
+                    <div class="card-price">${formatPrice(p.price)}</div>
+                    <div class="path-label">📁 ${p.image}</div>
+                </div>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>
