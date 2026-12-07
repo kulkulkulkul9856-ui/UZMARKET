@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UzMarket - Mini Marketplace + AI</title>
-    <link rel="stylesheet" href="css/style.css?v=4.1">
-    <link rel="stylesheet" href="css/responsive.css?v=4.1">
+    <link rel="stylesheet" href="css/style.css?v=4.4">
+    <link rel="stylesheet" href="css/responsive.css?v=4.4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -204,9 +204,9 @@
                 </div>
                 <div class="footer-col">
                     <h4>Aloqa</h4>
-                    <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
-                    <p><i class="fas fa-envelope"></i> info@uzmarket.uz</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Toshkent, O'zbekiston</p>
+                    <p><i class="fas fa-phone"></i> +998 88 670 50 52</p>
+                    <p><i class="fas fa-envelope"></i> bmashrapov49@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> O'zbekiston, Andijon viloyati, Marhamat tumani</p>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -246,10 +246,10 @@
                     <p>Men sizning <strong>UzMarket AI</strong> yordamchingizman. Menga xohlagan savolingizni bering
                         yoki nima qidirayotganingizni ayting — do'kondan eng yaxshisini topib beraman!</p>
                     <ul>
+                        <li>📅 "Bugun qaysi kun?"</li>
+                        <li>🌤️ "Bugun ob-havo qanday?"</li>
                         <li>💰 "250 mingdan kam narsalarni ko'rsat"</li>
                         <li>📱 "Yangi smartfonlarni ko'rsat"</li>
-                        <li>🍯 "Tog' asali qancha turadi?"</li>
-                        <li>💬 "Salom, qalaysan? (ChatGPT kabi suhbat)"</li>
                         <li>🎮 "Keling, o'yin o'ynaymiz"</li>
                     </ul>
                 </div>
@@ -263,11 +263,10 @@
 
         <!-- Quick chips -->
         <div class="ai-quick-chips" id="aiQuickChips">
+            <button class="chip-btn" onclick="sendAIMessage('Bugun qaysi kun?')">📅 Bugun qaysi kun?</button>
+            <button class="chip-btn" onclick="sendAIMessage('Bugun ob-havo qanday?')">🌤️ Ob-havo</button>
             <button class="chip-btn" onclick="sendAIMessage('Telefonlar bo\'limini ko\'rsat')">📱 Telefonlar</button>
-            <button class="chip-btn" onclick="sendAIMessage('Tabiiy tog\' asali haqida aytib ber')">🍯 Tog'
-                Asali</button>
-            <button class="chip-btn" onclick="sendAIMessage('Dasturlash nima?')">💻 Dasturlash</button>
-            <button class="chip-btn" onclick="sendAIMessage('Menga qiziqarli latifa aytib ber')">😄 Latifa ayt</button>
+            <button class="chip-btn" onclick="sendAIMessage('Chegirmadagi mahsulotlarni ko\'rsat')">🔥 Chegirmalar</button>
             <button class="chip-btn" onclick="switchAIMode('game')">🎮 AI O'yin</button>
         </div>
 
@@ -304,11 +303,11 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
-    <script src="js/firebase-config.js?v=4.1"></script>
+    <script src="js/firebase-config.js?v=4.4"></script>
 
-    <script src="js/data.js?v=4.1"></script>
-    <script src="js/app.js?v=4.1"></script>
-    <script src="js/ai-chat.js?v=4.1"></script>
+    <script src="js/data.js?v=4.4"></script>
+    <script src="js/app.js?v=4.4"></script>
+    <script src="js/ai-chat.js?v=4.4"></script>
     <script>
         if (typeof initApp === 'function') {
             initApp();
